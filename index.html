@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinning Wheel – Brand Configurator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Winner Overlay -->
+    <div id="winnerOverlay" class="winner-overlay hidden">
+        <div class="winner-content">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <h1 id="winnerTitle">Herzlichen Glückwunsch!</h1>
+            <p id="winnerPrize" class="winner-prize"></p>
+            <button id="winnerClose" class="btn btn-primary">Schließen</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Dashboard -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>⚙ Konfiguration</h2>
+                <button id="toggleSidebar" class="sidebar-toggle" title="Dashboard ein-/ausblenden">✕</button>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Brand Presets -->
+                <section class="config-section">
+                    <h3 class="section-title" data-toggle="brandSection">
+                        <span>Marken-Presets</span>
+                        <span class="toggle-icon">▾</span>
+                    </h3>
+                    <div id="brandSection" class="section-body">
+                        <div class="preset-buttons">
+                            <button class="btn btn-preset" data-preset="vuse">VUSE</button>
+                            <button class="btn btn-preset" data-preset="glo">glo™</button>
+                            <button class="btn btn-preset" data-preset="custom">Custom</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Konfiguration speichern</label>
+                            <div class="btn-row">
+                                <button id="exportConfig" class="btn btn-secondary btn-sm">Exportieren</button>
+                                <label class="btn btn-secondary btn-sm" for="importConfig">Importieren</label>
+                                <input type="file" id="importConfig" accept=".json" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- General Settings -->
+                <section class="config-section">
+                    <h3 class="section-title" data-toggle="generalSection">
+                        <span>Allgemeine Einstellungen</span>
+                        <span class="toggle-icon">▾</span>
+                    </h3>
+                    <div id="generalSection" class="section-body">
+                        <div class="form-group">
+                            <label for="wheelTitle">Titel</label>
+                            <input type="text" id="wheelTitle" value="Drehe das Glücksrad!" placeholder="Titel eingeben">
+                        </div>
+                        <div class="form-group">
+                            <label for="winnerMessage">Gewinner-Nachricht</label>
+                            <input type="text" id="winnerMessage" value="Herzlichen Glückwunsch!" placeholder="Gewinner-Nachricht">
+                        </div>
+                        <div class="form-group">
+                            <label for="spinButtonText">Spin-Button Text</label>
+                            <input type="text" id="spinButtonText" value="DREHEN!" placeholder="Button Text">
+                        </div>
+                        <div class="form-group">
+                            <label for="bgColor">Hintergrundfarbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="bgColor" value="#0a0a1a">
+                                <input type="text" class="color-text" data-for="bgColor" value="#0a0a1a">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="titleColor">Titelfarbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="titleColor" value="#ffffff">
+                                <input type="text" class="color-text" data-for="titleColor" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Logo Settings -->
+                <section class="config-section">
+                    <h3 class="section-title" data-toggle="logoSection">
+                        <span>Logo / Icon</span>
+                        <span class="toggle-icon">▾</span>
+                    </h3>
+                    <div id="logoSection" class="section-body">
+                        <div class="form-group">
+                            <label>Logo hochladen</label>
+                            <label class="file-upload-btn" for="logoUpload">
+                                <span>📁 Datei wählen</span>
+                            </label>
+                            <input type="file" id="logoUpload" accept="image/*" hidden>
+                            <div id="logoPreview" class="logo-preview hidden">
+                                <img id="logoPreviewImg" src="" alt="Logo Preview">
+                                <button id="removeLogo" class="btn-remove" title="Logo entfernen">✕</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="logoSize">Logo-Größe</label>
+                            <input type="range" id="logoSize" min="30" max="150" value="70">
+                            <span class="range-value" id="logoSizeValue">70px</span>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="showCenterLogo" checked> Logo im Rad-Zentrum anzeigen
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Typography -->
+                <section class="config-section">
+                    <h3 class="section-title" data-toggle="typoSection">
+                        <span>Typografie</span>
+                        <span class="toggle-icon">▾</span>
+                    </h3>
+                    <div id="typoSection" class="section-body">
+                        <div class="form-group">
+                            <label for="fontFamily">Schriftart</label>
+                            <select id="fontFamily">
+                                <option value="Inter">Inter</option>
+                                <option value="Montserrat">Montserrat</option>
+                                <option value="Roboto">Roboto</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Helvetica">Helvetica</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="segmentFontSize">Segment-Schriftgröße</label>
+                            <input type="range" id="segmentFontSize" min="10" max="28" value="16">
+                            <span class="range-value" id="segmentFontSizeValue">16px</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="segmentFontWeight">Schriftstärke</label>
+                            <select id="segmentFontWeight">
+                                <option value="400">Normal</option>
+                                <option value="600" selected>Semi-Bold</option>
+                                <option value="700">Bold</option>
+                                <option value="800">Extra-Bold</option>
+                                <option value="900">Black</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="segmentTextColor">Segmenttext-Farbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="segmentTextColor" value="#ffffff">
+                                <input type="text" class="color-text" data-for="segmentTextColor" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Wheel Design -->
+                <section class="config-section">
+                    <h3 class="section-title" data-toggle="wheelDesignSection">
+                        <span>Rad-Design</span>
+                        <span class="toggle-icon">▾</span>
+                    </h3>
+                    <div id="wheelDesignSection" class="section-body">
+                        <div class="form-group">
+                            <label for="wheelBorderColor">Rahmenfarbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="wheelBorderColor" value="#ffd700">
+                                <input type="text" class="color-text" data-for="wheelBorderColor" value="#ffd700">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="wheelBorderWidth">Rahmenbreite</label>
+                            <input type="range" id="wheelBorderWidth" min="0" max="20" value="8">
+                            <span class="range-value" id="wheelBorderWidthValue">8px</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="pointerColor">Zeiger-Farbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="pointerColor" value="#ff0040">
+                                <input type="text" class="color-text" data-for="pointerColor" value="#ff0040">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="centerColor">Zentrum-Farbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="centerColor" value="#1a1a2e">
+                                <input type="text" class="color-text" data-for="centerColor" value="#1a1a2e">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="spinDuration">Spin-Dauer (Sekunden)</label>
+                            <input type="range" id="spinDuration" min="2" max="10" value="5" step="0.5">
+                            <span class="range-value" id="spinDurationValue">5s</span>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="showSegmentDividers" checked> Segment-Trennlinien
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="glowColor">Glow-Effekt Farbe</label>
+                            <div class="color-input-group">
+                                <input type="color" id="glowColor" value="#ffd700">
+                                <input type="text" class="color-text" data-for="glowColor" value="#ffd700">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Segments / Prizes -->
+                <section class="config-section">
+                    <h3 class="section-title" data-toggle="segmentsSection">
+                        <span>Segmente / Gewinne</span>
+                        <span class="toggle-icon">▾</span>
+                    </h3>
+                    <div id="segmentsSection" class="section-body">
+                        <div id="segmentsList" class="segments-list"></div>
+                        <button id="addSegment" class="btn btn-secondary btn-full">+ Segment hinzufügen</button>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <button id="openSidebar" class="sidebar-open-btn hidden" title="Dashboard öffnen">⚙</button>
+
+            <div class="wheel-area">
+                <h1 id="mainTitle" class="main-title">Drehe das Glücksrad!</h1>
+
+                <div class="wheel-container">
+                    <!-- Pointer -->
+                    <div id="wheelPointer" class="wheel-pointer"></div>
+
+                    <!-- Glow ring -->
+                    <div id="wheelGlow" class="wheel-glow"></div>
+
+                    <!-- Canvas -->
+                    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+
+                    <!-- Center button -->
+                    <button id="spinBtn" class="spin-button">DREHEN!</button>
+                </div>
+
+                <div id="brandLogo" class="brand-logo hidden">
+                    <img id="brandLogoImg" src="" alt="Brand Logo">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
